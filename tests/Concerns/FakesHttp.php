@@ -10,6 +10,7 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
+use Psr\Log\LoggerInterface;
 use Siberfx\MpesaPayment\Mpesa;
 
 trait FakesHttp
@@ -22,7 +23,7 @@ trait FakesHttp
     /**
      * @param array<string, mixed> $overrides
      */
-    protected function mpesa(array $overrides = [], array $queue = []): Mpesa
+    protected function mpesa(array $overrides = [], array $queue = [], ?LoggerInterface $logger = null): Mpesa
     {
         $this->mock = new MockHandler($queue);
         $this->history = [];
@@ -52,7 +53,7 @@ trait FakesHttp
                 ],
             ],
             'http' => ['retry_delay_ms' => 0],
-        ], $overrides), http: new Client(['handler' => $stack]));
+        ], $overrides), logger: $logger, http: new Client(['handler' => $stack]));
     }
 
     protected static function token(): Response

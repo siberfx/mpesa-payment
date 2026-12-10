@@ -29,6 +29,8 @@ final readonly class Transport
         'Authorization',
         'initiator_password',
         'passkey',
+        'access_token',
+        'output_SessionID',
     ];
 
     /** cURL errors that guarantee the request never left the machine. */

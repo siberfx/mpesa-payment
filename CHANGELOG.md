@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Request logs no longer contain the Daraja `access_token` or the OpenAPI `output_SessionID`; both are now redacted like the other credentials.
+
 ## [1.0.0] - 2026-09-30
 
 ### Added
